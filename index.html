@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أبعاد | الأنشطة التفاعلية</title>
+<style>
+:root{--green:#008b5a;--green2:#08764f;--mint:#edf7f2;--gold:#9b7d48;--ink:#1d2d26;--muted:#6c7872;--line:#dbe6e0;--bad:#a52a2a;--warn:#9a6b00}
+*{box-sizing:border-box}
+body{margin:0;background:#f6faf7;color:var(--ink);font-family:"Sakkal Majalla","Sakkal Majalla Regular","Traditional Arabic",Tahoma,Arial,sans-serif;font-size:21px}
+.page{max-width:1120px;margin:auto;padding:22px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:14px}
+.logo{height:62px;object-fit:contain}
+.unit{background:var(--green);color:#fff;padding:9px 20px;border-radius:10px;font-weight:700}
+.hero{text-align:center;margin:6px 0 20px}
+.hero h1{font-size:38px;margin:4px 0;font-weight:700}
+.hero p{margin:0;color:var(--muted)}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.game-tile{border:1px solid var(--line);border-radius:16px;padding:20px;background:#fff}
+.game-tile h3{margin:0 0 6px;font-size:26px}
+@media(max-width:760px){.grid2,.games{grid-template-columns:1fr}.page{padding:12px}.logo{height:48px}.hero h1{font-size:31px}}
+label{display:block;font-weight:700;margin-bottom:5px}
+input,textarea{width:100%;padding:11px 13px;border:1px solid #cbd8d1;border-radius:11px;font-family:inherit;font-size:20px}
+textarea{min-height:90px}
+button{font-family:inherit;font-size:20px;border:0;border-radius:11px;padding:11px 18px;font-weight:700;cursor:pointer}
+.primary{background:var(--green);color:#fff} .secondary{background:var(--mint);color:#12593e}
+.hidden{display:none!important}
+.meta{color:var(--muted);font-size:18px}
+.timer{font-size:31px;font-weight:700;color:var(--green);direction:ltr}
+.info{background:var(--mint);border:1px solid #cbe3d7;border-radius:13px;padding:14px;line-height:1.8}
+.record{border:1px solid var(--line);border-radius:15px;padding:16px;background:#fcfefd;line-height:1.85}
+.rline{padding:7px 0;border-bottom:1px dashed #dfe8e3} .rline:last-child{border:0}
+.q{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:11px;margin-bottom:9px}
+.q input{width:auto;margin-top:7px}
+.ok{background:#eef9f3;border-color:#91cdb0} .bad{background:#fff0ef;border-color:#e7aaa5} .warn{background:#fff8e9;border-color:#dfc175}
+.score{font-size:46px;font-weight:700;color:var(--green)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.pill{background:var(--mint);color:var(--green2);padding:6px 11px;border-radius:999px;font-size:18px}
+.cards-pool{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:13px}
+.step-card{border:1px solid var(--line);background:white;border-radius:13px;padding:13px;text-align:center;cursor:pointer;min-height:72px;display:flex;align-items:center;justify-content:center}
+.step-card:hover{border-color:var(--green)} .step-card.used{opacity:.35;pointer-events:none}
+.sequence{display:grid;grid-template-columns:1fr;gap:8px;margin:14px 0}
+.slot{display:flex;align-items:center;gap:10px;border:1px dashed #b9cbc1;border-radius:12px;padding:10px;background:#fbfdfc}
+.num{width:30px;height:30px;border-radius:50%;background:var(--green);color:white;display:flex;align-items:center;justify-content:center;flex:none}
+.remove{margin-right:auto;background:#f5eeee;color:#8d2d2d;padding:4px 9px;font-size:17px}
+.feedback{padding:13px;border-radius:12px;margin-top:12px;font-weight:700}
+.feedback.error{background:#fff0ef;color:#8b2727;border:1px solid #e7aaa5}
+.feedback.success{background:#eef9f3;color:#135c3e;border:1px solid #91cdb0}
+.tablewrap{overflow:auto}
+table{width:100%;border-collapse:collapse;margin-top:10px;min-width:600px}
+th,td{padding:9px;border-bottom:1px solid #e4ece8;text-align:right} th{background:#f1f7f4}
+.footer{text-align:center;color:#75817b;padding:10px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <img class="logo" src="data:image/png;base64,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" alt="شعار أبعاد">
+    <div class="unit">الأنشطة التفاعلية</div>
+  </div>
+
+  <div class="hero">
+    <h1>أبعاد | التعلم بالتطبيق والمنافسة</h1>
+    <p>سجّل اسمك ومجموعتك، ثم نفّذ الأنشطة وشاهد النتيجة والزمن.</p>
+  </div>
+
+  <section id="entry" class="card">
+    <h2>بيانات المشارك / المجموعة</h2>
+    <div class="grid2">
+      <div><label>اسم المشارك</label><input id="name" placeholder="اكتب الاسم"></div>
+      <div><label>اسم أو رقم المجموعة</label><input id="group" placeholder="مثال: المجموعة 4"></div>
+    </div>
+    <div style="margin-top:15px"><button class="primary" id="enterBtn">دخول</button></div>
+    <div id="entryMsg" class="meta" style="margin-top:8px"></div>
+  </section>
+
+  <section id="menu" class="hidden">
+    <div class="card toolbar">
+      <div><b id="who"></b><div id="gwho" class="meta"></div></div>
+      <button class="secondary" id="leaderBtn">عرض لوحة الأوقات</button>
+    </div>
+
+    <div class="games">
+      <div class="game-tile">
+        <span class="pill">النشاط 1</span>
+        <h3>تحدي تدقيق السجلات</h3>
+        <p class="meta">اكتشف الفجوات الحرجة في السجل خلال 5 دقائق.</p>
+        <button class="primary" id="auditBtn">ابدأ التحدي</button>
+        <div id="auditStatus" class="meta" style="margin-top:8px"></div>
+      </div>
+      <div class="game-tile">
+        <span class="pill">اللعبة 2</span>
+        <h3>سباق ترتيب البطاقات</h3>
+        <p class="meta">رتّب خطوات التعامل مع البلاغ والتفتيش. إذا أخطأت، أعد المحاولة حتى تصل للترتيب الصحيح.</p>
+        <button class="primary" id="cardsBtn">ابدأ السباق</button>
+        <div id="cardsStatus" class="meta" style="margin-top:8px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="audit" class="card hidden">
+    <div class="toolbar"><div><b>تحدي تدقيق السجلات</b><div class="meta">اختر الفجوات الحرجة</div></div><div class="timer" id="auditTimer">05:00</div></div>
+    <div class="record" style="margin-top:14px">
+      <div class="rline"><b>المريض:</b> أحمد محمد علي — MR-204587 — 47 سنة — الباطنة.</div>
+      <div class="rline"><b>سبب الزيارة:</b> ألم في الصدر وإرهاق ودوخة.</div>
+      <div class="rline"><b>العلامات الحيوية:</b> ضغط 155/95، نبض 102، حرارة 37.2، تنفس 22، تشبع الأكسجين: <b>غير موثق</b>.</div>
+      <div class="rline"><b>التاريخ المرضي:</b> ارتفاع ضغط. الحساسية: <b>غير موثقة</b>. دواء الضغط دون اسم أو جرعة.</div>
+      <div class="rline"><b>التقييم:</b> شدة الألم ووقت التقييم <b>غير موثقين</b>.</div>
+      <div class="rline"><b>الأوامر:</b> ECG وتحاليل ودواء للألم، لكن اسم الدواء والجرعة <b>غير موثقين</b>.</div>
+      <div class="rline"><b>التمريض:</b> "تم إعطاء العلاج والمريض أفضل". وقت العلاج وإعادة التقييم <b>غير موثقين</b>. التوقيع: <b>غير موجود</b>.</div>
+    </div>
+    <h3>حدد نقاط الخلل الحرجة</h3>
+    <div id="auditQs"></div>
+    <label>مبرر مختصر لأهم اختيار</label><textarea id="auditReason"></textarea>
+    <div style="margin-top:14px"><button class="primary" id="auditSubmit">اعتماد وإظهار النتيجة</button> <button class="secondary" id="auditBack">رجوع</button></div>
+    <div id="auditResult"></div>
+  </section>
+
+  <section id="cards" class="card hidden">
+    <div class="toolbar">
+      <div><b>سباق ترتيب البطاقات</b><div class="meta">اضغط البطاقات بالترتيب الصحيح من 1 إلى 11</div></div>
+      <div><div class="timer" id="cardsTimer">00:00</div><div class="meta">الوقت مستمر حتى الإجابة الصحيحة</div></div>
+    </div>
+    <div class="info" style="margin-top:12px">كل بطاقة تختارها ستنتقل إلى التسلسل. بعد اختيار 11 بطاقة اضغط <b>تحقق من الترتيب</b>. إذا كان الترتيب خاطئًا سيطلب منك النظام إعادة المحاولة، وسيستمر احتساب الزمن.</div>
+    <h3>البطاقات</h3>
+    <div id="pool" class="cards-pool"></div>
+    <h3>ترتيب مجموعتك</h3>
+    <div id="sequence" class="sequence"></div>
+    <div class="toolbar">
+      <div><span class="pill">المحاولات: <b id="attempts">0</b></span></div>
+      <div>
+        <button class="secondary" id="clearCards">إعادة ترتيب</button>
+        <button class="primary" id="checkCards">تحقق من الترتيب</button>
+        <button class="secondary" id="cardsBack">رجوع</button>
+      </div>
+    </div>
+    <div id="cardsFeedback" aria-live="polite"></div>
+  </section>
+
+  <section id="leader" class="card hidden">
+    <div class="toolbar"><div><h2 style="margin:0">لوحة أوقات المجموعات</h2><div class="meta">النتائج المحفوظة على هذا الجهاز والمتصفح</div></div><button class="secondary" id="leaderBack">رجوع</button></div>
+    <div class="tablewrap"><table><thead><tr><th>المجموعة</th><th>المشارك</th><th>زمن لعبة البطاقات</th><th>المحاولات</th><th>تدقيق السجلات</th></tr></thead><tbody id="leaderRows"></tbody></table></div>
+  </section>
+
+  <div class="footer">برنامج أبعاد — نشاط تدريبي تفاعلي</div>
+</div>
+
+<script>
+const AUDIT=[
+{id:"a1",t:"عدم توثيق الحساسية الدوائية",c:true},
+{id:"a2",t:"عدم تسجيل تشبع الأكسجين",c:true},
+{id:"a3",t:"عدم توثيق اسم دواء الضغط وجرعته",c:true},
+{id:"a4",t:"عدم توثيق شدة الألم ووقت تقييمه",c:true},
+{id:"a5",t:"عدم توثيق اسم دواء الألم والجرعة",c:true},
+{id:"a6",t:"عدم توثيق وقت إعطاء العلاج",c:true},
+{id:"a7",t:"عدم إعادة تقييم المريض بعد العلاج",c:true},
+{id:"a8",t:"غياب توقيع مقدم الخدمة",c:true},
+{id:"a9",t:"وجود رقم الملف الطبي",c:false},
+{id:"a10",t:"ذكر القسم الذي يوجد فيه المريض",c:false}
+];
+
+const STEPS=[
+"استلام البلاغ",
+"تسجيل البلاغ",
+"التحقق من البيانات",
+"تقييم الخطورة والأولوية",
+"تكليف المفتش",
+"تنفيذ الزيارة التفتيشية",
+"جمع الأدلة والتحقق منها",
+"توثيق النتائج",
+"اتخاذ الإجراء المناسب",
+"إشعار الأطراف المعنية",
+"المتابعة والتحقق من التصحيح والإغلاق"
+];
+
+let user={name:"",group:""}, auditLeft=300,auditInt=null,auditStarted=0;
+let cardOrder=[],cardStart=0,cardInt=null,cardAttempts=0,shuffled=[];
+
+const $=id=>document.getElementById(id);
+function show(id){["entry","menu","audit","cards","leader"].forEach(x=>$(x).classList.add("hidden"));$(id).classList.remove("hidden")}
+function fmt(sec){sec=Math.max(0,Math.floor(sec));return String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0")}
+function key(){return "ab3ad_v4_"+user.group+"_"+user.name}
+function getRec(){try{return JSON.parse(localStorage.getItem(key())||"{}")}catch(e){return {}}}
+function saveRec(patch){const r={...getRec(),name:user.name,group:user.group,...patch};localStorage.setItem(key(),JSON.stringify(r));return r}
+function refreshStatus(){
+ const r=getRec();
+ $("auditStatus").textContent=r.auditScore!=null?`تم الإنجاز: ${r.auditScore}% — الزمن ${fmt(r.auditTime)}`:"لم يتم بعد";
+ $("cardsStatus").textContent=r.cardsTime!=null?`تم الإنجاز: ${fmt(r.cardsTime)} — ${r.cardAttempts} محاولة`:"لم يتم بعد";
+}
+
+$("enterBtn").addEventListener("click",()=>{
+ const n=$("name").value.trim(),g=$("group").value.trim();
+ if(!n||!g){$("entryMsg").textContent="اكتب الاسم واسم/رقم المجموعة.";return}
+ user={name:n,group:g};$("who").textContent="المشارك: "+n;$("gwho").textContent="المجموعة: "+g;refreshStatus();show("menu");
+});
+
+$("auditBtn").addEventListener("click",()=>{
+ const rec=getRec();
+ if(rec.auditScore!=null){alert("تم اعتماد هذا النشاط مسبقًا لهذه المجموعة.");return}
+ $("auditQs").innerHTML=AUDIT.map(x=>`<label class="q"><input type="checkbox" id="${x.id}"><span>${x.t}</span></label>`).join("");
+ $("auditResult").innerHTML="";auditLeft=300;auditStarted=Date.now();$("auditTimer").textContent="05:00";
+ clearInterval(auditInt);auditInt=setInterval(()=>{auditLeft--;$("auditTimer").textContent=fmt(auditLeft);if(auditLeft<=0){clearInterval(auditInt);submitAudit(true)}},1000);
+ show("audit");
+});
+$("auditSubmit").addEventListener("click",()=>submitAudit(false));
+$("auditBack").addEventListener("click",()=>{clearInterval(auditInt);refreshStatus();show("menu")});
+
+function submitAudit(auto){
+ if(!auto&&!confirm("سيتم اعتماد الإجابة ولن يمكن تعديلها. متابعة؟"))return;
+ clearInterval(auditInt);
+ const ans={};AUDIT.forEach(x=>ans[x.id]=$(x.id).checked);
+ const score=Math.round(AUDIT.filter(x=>ans[x.id]===x.c).length/AUDIT.length*100);
+ const elapsed=Math.min(300,Math.round((Date.now()-auditStarted)/1000));
+ saveRec({auditScore:score,auditTime:elapsed,auditAnswers:ans});
+ let review=AUDIT.map(x=>{const sel=ans[x.id];let cl="",txt="";if(x.c&&sel){cl="ok";txt="✅ صحيح"}else if(x.c&&!sel){cl="bad";txt="❌ كان يجب اختيارها"}else if(!x.c&&sel){cl="warn";txt="⚠️ ليست فجوة"}else{cl="ok";txt="✅ صحيح: لم تخترها"}return `<div class="q ${cl}"><div><b>${x.t}</b><div class="meta">${txt}</div></div></div>`}).join("");
+ $("auditResult").innerHTML=`<div class="info" style="margin-top:14px"><span class="score">${score}%</span><br>الزمن: ${fmt(elapsed)}</div><h3>التصحيح</h3>${review}<button class="primary" id="doneAudit">العودة للأنشطة</button>`;
+ $("doneAudit").addEventListener("click",()=>{refreshStatus();show("menu")});
+ $("auditSubmit").disabled=true;
+}
+
+function shuffle(arr){let a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+$("cardsBtn").addEventListener("click",()=>{
+ const rec=getRec(); if(rec.cardsTime!=null){alert("تم إنهاء لعبة البطاقات مسبقًا لهذه المجموعة.");return}
+ cardOrder=[];cardAttempts=0;$("attempts").textContent="0";$("cardsFeedback").innerHTML="";
+ shuffled=shuffle(STEPS.map((t,i)=>({t,i})));renderPool();renderSeq();
+ cardStart=Date.now();clearInterval(cardInt);cardInt=setInterval(()=>{$("cardsTimer").textContent=fmt((Date.now()-cardStart)/1000)},250);
+ $("cardsTimer").textContent="00:00";show("cards");
+});
+function renderPool(){
+ $("pool").innerHTML=shuffled.map(x=>`<button type="button" class="step-card ${cardOrder.includes(x.i)?"used":""}" data-i="${x.i}">${x.t}</button>`).join("");
+ document.querySelectorAll(".step-card").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.i;if(!cardOrder.includes(i)){cardOrder.push(i);renderPool();renderSeq()}}));
+}
+function renderSeq(){
+ $("sequence").innerHTML=cardOrder.length?cardOrder.map((i,pos)=>`<div class="slot"><span class="num">${pos+1}</span><span>${STEPS[i]}</span><button type="button" class="remove" data-pos="${pos}">حذف</button></div>`).join(""):`<div class="meta">لم يتم اختيار بطاقات بعد.</div>`;
+ document.querySelectorAll(".remove").forEach(b=>b.addEventListener("click",()=>{cardOrder.splice(+b.dataset.pos,1);renderPool();renderSeq()}));
+}
+$("clearCards").addEventListener("click",()=>{cardOrder=[];renderPool();renderSeq();$("cardsFeedback").innerHTML=""});
+$("checkCards").addEventListener("click",()=>{
+ if(cardOrder.length!==STEPS.length){$("cardsFeedback").innerHTML='<div class="feedback error">أكمل اختيار جميع البطاقات الـ11 أولًا.</div>';return}
+ cardAttempts++;$("attempts").textContent=cardAttempts;
+ const good=cardOrder.every((v,i)=>v===i);
+ if(!good){
+   $("cardsFeedback").innerHTML=`<div class="feedback error">❌ الترتيب غير صحيح. قم بالإعادة وحاول مرة أخرى — الزمن مستمر.</div>`;
+   cardOrder=[];shuffled=shuffle(STEPS.map((t,i)=>({t,i})));renderPool();renderSeq();return;
+ }
+ clearInterval(cardInt);
+ const elapsed=Math.round((Date.now()-cardStart)/1000);
+ saveRec({cardsTime:elapsed,cardAttempts:cardAttempts});
+ $("cardsFeedback").innerHTML=`<div class="feedback success">🏆 ممتاز! الترتيب صحيح بالكامل.<br>زمن المجموعة: <b>${fmt(elapsed)}</b> — عدد المحاولات: <b>${cardAttempts}</b></div>`;
+ $("checkCards").disabled=true;$("clearCards").disabled=true;
+ refreshStatus();
+});
+$("cardsBack").addEventListener("click",()=>{clearInterval(cardInt);refreshStatus();show("menu")});
+
+$("leaderBtn").addEventListener("click",()=>{renderLeader();show("leader")});
+$("leaderBack").addEventListener("click",()=>show("menu"));
+function renderLeader(){
+ let rows=[];
+ for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith("ab3ad_v4_")){try{rows.push(JSON.parse(localStorage.getItem(k)))}catch(e){}}}
+ rows.sort((a,b)=>(a.cardsTime??999999)-(b.cardsTime??999999));
+ $("leaderRows").innerHTML=rows.length?rows.map(r=>`<tr><td>${r.group||"-"}</td><td>${r.name||"-"}</td><td>${r.cardsTime!=null?fmt(r.cardsTime):"—"}</td><td>${r.cardAttempts??"—"}</td><td>${r.auditScore!=null?r.auditScore+"% / "+fmt(r.auditTime):"—"}</td></tr>`).join(""):`<tr><td colspan="5">لا توجد نتائج محفوظة على هذا الجهاز بعد.</td></tr>`;
+}
+</script>
+</body>
+</html>
